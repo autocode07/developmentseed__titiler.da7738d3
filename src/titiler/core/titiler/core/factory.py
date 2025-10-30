@@ -916,33 +916,23 @@ class TilerFactory(BaseTilerFactory):
             response_class=JSONResponse,
             responses={200: {"description": "Return a value for a point"}},
         )
-        def point(
-            lon: Annotated[float, Path(description="Longitude")],
-            lat: Annotated[float, Path(description="Latitude")],
-            src_path=Depends(self.path_dependency),
-            coord_crs=Depends(CoordCRSParams),
-            layer_params=Depends(self.layer_dependency),
-            dataset_params=Depends(self.dataset_dependency),
-            reader_params=Depends(self.reader_dependency),
-            env=Depends(self.environment_dependency),
-        ):
+        def point(lon: Annotated[float, Path(description='Longitude')], lat:
+            Annotated[float, Path(description='Latitude')], src_path=Depends(self.
+            path_dependency), coord_crs=Depends(CoordCRSParams), layer_params=
+            Depends(self.layer_dependency), dataset_params=Depends(self.
+            dataset_dependency), reader_params=Depends(self.reader_dependency), env
+            =Depends(self.environment_dependency)):
             """Get Point value for a dataset."""
-
             with rasterio.Env(**env):
                 with self.reader(src_path, **reader_params) as src_dst:
-                    pts = src_dst.point(
+                    point_data = src_dst.point(
                         lon,
                         lat,
                         coord_crs=coord_crs or WGS84_CRS,
                         **layer_params,
                         **dataset_params,
                     )
-
-            return {
-                "coordinates": [lon, lat],
-                "values": pts.data.tolist(),
-                "band_names": pts.band_names,
-            }
+                    return {"coordinates": [lon, lat], "values": point_data.data.tolist()}
 
     ############################################################################
     # /preview (Optional)
