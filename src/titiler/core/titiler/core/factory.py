@@ -1103,16 +1103,7 @@ class TilerFactory(BaseTilerFactory):
         ):
             """Create image from a geojson feature."""
             with rasterio.Env(**env):
-                with self.reader(src_path, **reader_params) as src_dst:
-                    image = src_dst.feature(
-                        geojson.model_dump(exclude_none=True),
-                        shape_crs=coord_crs or WGS84_CRS,
-                        dst_crs=dst_crs,
-                        **layer_params,
-                        **image_params,
-                        **dataset_params,
-                    )
-                    dst_colormap = getattr(src_dst, "colormap", None)
+                pass
 
             if post_process:
                 image = post_process(image)
