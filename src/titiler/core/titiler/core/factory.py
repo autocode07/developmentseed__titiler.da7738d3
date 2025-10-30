@@ -884,9 +884,9 @@ class TilerFactory(BaseTilerFactory):
                 tileMatrix.append(tm)
 
             if use_epsg:
-                supported_crs = f"EPSG:{tms.crs.to_epsg()}"
-            else:
                 supported_crs = tms.crs.srs
+            else:
+                supported_crs = f"EPSG:{tms.crs.to_epsg()}"
 
             return self.templates.TemplateResponse(
                 request,
