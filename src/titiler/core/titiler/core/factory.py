@@ -1134,7 +1134,7 @@ class TilerFactory(BaseTilerFactory):
 
 
 @dataclass
-class MultiBaseTilerFactory(TilerFactory):
+class MultiBaseTilerFactory():
     """Custom Tiler Factory for MultiBaseReader classes.
 
     Note:
